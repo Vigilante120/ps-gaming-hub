@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PS Gaming Hub{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#09090b',
+            card: '#12121a',
+            accent: '#a21caf'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-bg text-zinc-100 antialiased">
+  <div class="flex min-h-screen flex-col">
+    <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="/" class="text-sm font-bold tracking-wider text-white sm:text-base">PS GAMING HUB</a>
+        <nav class="flex items-center gap-2 text-sm">
+          <a
+            href="/"
+            class="rounded-md px-3 py-1.5 transition {% if request.path == '/' %}bg-fuchsia-500/20 text-fuchsia-300{% else %}text-zinc-300 hover:bg-zinc-800 hover:text-white{% endif %}"
+          >
+            Home
+          </a>
+          <span class="text-zinc-500">|</span>
+          <a
+            href="/products/"
+            class="rounded-md px-3 py-1.5 transition {% if request.path == '/products/' %}bg-fuchsia-500/20 text-fuchsia-300{% else %}text-zinc-300 hover:bg-zinc-800 hover:text-white{% endif %}"
+          >
+            Products
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-zinc-800 bg-zinc-950/80">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 sm:px-6 lg:px-8">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-fuchsia-300">Contact Us</h3>
+        <p class="text-sm text-zinc-300">WhatsApp: +91 7986851137</p>
+      </div>
+    </footer>
+  </div>
+
+  <a
+    href="https://wa.me/917986851137"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+    class="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_0_20px_rgba(34,197,94,0.45)] transition hover:scale-105 hover:bg-green-400"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7">
+      <path d="M12 2a10 10 0 0 0-8.72 14.9L2 22l5.3-1.24A10 10 0 1 0 12 2Zm5.06 14.65c-.2.57-1.2 1.07-1.67 1.13-.43.06-.97.09-1.56-.1-.36-.11-.83-.27-1.43-.53-2.52-1.09-4.16-3.8-4.29-3.98-.12-.18-1.02-1.36-1.02-2.6s.65-1.84.88-2.09c.23-.26.5-.33.66-.33h.48c.15 0 .35-.06.54.4.2.48.67 1.65.73 1.76.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.31-.35.41-.12.12-.24.25-.1.5.13.25.59.97 1.26 1.57.87.78 1.6 1.03 1.83 1.14.23.11.36.1.5-.06.13-.16.55-.64.7-.86.14-.22.29-.18.49-.11.2.07 1.3.61 1.52.72.22.11.37.16.42.25.06.09.06.53-.14 1.1Z"/>
+    </svg>
+  </a>
+</body>
+</html>
